@@ -1,0 +1,42 @@
+name: Far From Home Compressor
+version: "1.0.0"
+slug: far_from_home_compressor
+description: Home-hosted WireGuard, DNS filtering, and optional web compression
+url: https://github.com/bouldinnathan/far-from-home-compressor-apps
+arch:
+  - amd64
+  - aarch64
+init: false
+startup: services
+boot: auto
+ingress: true
+ingress_port: 8099
+panel_admin: true
+panel_icon: mdi:cellphone-arrow-down
+ports:
+  51820/udp: 51820
+  51821/udp: 51821
+  51822/udp: 51822
+  51823/udp: 51823
+ports_description:
+  51820/udp: WireGuard phone port
+  51821/udp: WireGuard phone port
+  51822/udp: WireGuard phone port
+  51823/udp: WireGuard phone port
+options:
+  endpoint: ""
+  phones: []
+  block_ads: true
+  allow_domains: ""
+  relay_control_port: 7000
+schema:
+  endpoint: str
+  phones:
+    - name: str
+      port: int(51820,51823)
+      compression_sites: str?
+  block_ads: bool
+  allow_domains: str
+  relay_control_port: port
+  relay_token: password?
+  relay_ca: str?

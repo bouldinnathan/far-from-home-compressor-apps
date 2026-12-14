@@ -1,0 +1,32 @@
+configuration:
+  endpoint:
+    name: VPN endpoint
+    description: Home IP address or DNS name, or the public relay address.
+  phones:
+    name: Phones
+    description: Create one profile per phone with a unique port.
+    fields:
+      name:
+        name: Phone name
+        description: Use lowercase letters, digits and hyphens.
+      port:
+        name: UDP port
+        description: Assign one port from 51820 through 51823.
+      compression_sites:
+        name: HTTPS compression sites
+        description: Optional. Separate domain names with commas. Each phone must approve its HTTPS certificate to use this mode.
+  block_ads:
+    name: Filter ads and trackers
+    description: Use the HaGeZi Light DNS blocklist.
+  allow_domains:
+    name: DNS exceptions
+    description: Optional. Separate domain names with commas.
+  relay_control_port:
+    name: Relay control port
+    description: TCP port used by the App to connect to a public relay.
+  relay_token:
+    name: Relay token
+    description: Optional. The relay installer generates this token.
+  relay_ca:
+    name: Relay CA certificate
+    description: Optional. Paste the PEM certificate from the relay installer.
